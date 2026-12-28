@@ -50,15 +50,18 @@ def eq(s): return f'<div class="eq">{m(s).replace("<math>","<math displaystyle=\
 
 # ---------- blocks ----------
 def item(no,q,sol,ans,star=False,note=''):
-    return f'<section class="q"><p class="ask"><span class="no">{"★ " if star else ""}{no}</span> {q}</p>{sol}<p class="ans"><b>Answer:</b> {ans}</p>{f"<p class=note>{note}</p>" if note else ""}</section>'
+    return f'<section class="q"><p class="ask"><span class="no">{"★ " if star else ""}{no}</span> {q}</p>{sol}<p class="ans"><b>Answer:</b> {ans}</p>{f"<div class=note>{note}</div>" if note else ""}</section>'
+def think(tests,how):
+    """Grey box before a solution: what the question tests and how to see the method. Not part of the exam answer."""
+    return f'<div class="think"><p><b>What it tests:</b> {tests}</p><p><b>How to think:</b> {how}</p></div>'
 mk=lambda k:f'<span class="mk">{k}M</span>'   # marks for one step
 fl=lambda *r:'<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>'   # one row of the formula list
 def data(*rows): return '<table class="d">'+''.join('<tr><th>'+r[0]+'</th>'+''.join(f'<td>{v}</td>' for v in r[1].split())+'</tr>' for r in rows)+'</table>'
 
 def exam(parts):
-    """Exam practice: all questions first, solutions from the next page. parts: [(heading, [(no, marks, question, solution, how marks are lost)])]"""
+    """Exam practice: all questions first, then solutions from the next page, each with its question repeated. parts: [(heading, [(no, marks, question, solution, how marks are lost)])]"""
     ask=''.join(f'<h3 class="part">{h}</h3><ul class="exam">'+''.join(f'<li><span class="mk">{k} marks</span><b>{no}.</b> {q}</li>' for no,k,q,_,_ in qs)+'</ul>' for h,qs in parts)
-    sol=''.join(f'<section class="q sol"><p class="ask"><span class="mk">{k} marks</span><span class="no">{no}</span></p>{a}<p class="lost"><b>Marks are lost if</b> {lost}</p></section>' for _,qs in parts for no,k,_,a,lost in qs)
+    sol=''.join(f'<section class="q sol"><div class="ask"><span class="mk">{k} marks</span><span class="no">{no}</span> {q}</div>{a}<p class="lost"><b>Marks are lost if</b> {lost}</p></section>' for _,qs in parts for no,k,q,a,lost in qs)
     return f'<div style="break-inside:avoid"><h2 style="margin-top:8mm">Exam practice</h2><p>Set by the engine, not from a college paper. Solutions follow.</p>{ask}</div><h2 class="new">Solutions</h2>{sol}'
 
 def graph(pos, edges, title, boxes=(), w=200, h=100):
@@ -89,8 +92,8 @@ h3{font-size:13.5pt;margin:6mm 0 1.5mm;break-after:avoid}p{margin:1.1mm 0}ul,ol{
 math{font-size:1.06em;font-family:"STIX Two Math","STIXGeneral",math}.eq{margin:1.4mm 0 1.4mm 5mm}.eq math{font-size:1em}td .eq{margin:.4mm 0}
 table{border-collapse:collapse;margin:2mm 0;break-inside:avoid}th,td{border:.7pt solid #000;padding:1mm 2.4mm;text-align:left;vertical-align:top}table.w{width:100%}table.w th{background:#e9e9e9}
 table.d{font-size:10.5pt}table.d td{text-align:center;padding:.7mm 1.7mm}table.c{margin:1.2mm 0 1.2mm 5mm;font-size:11pt;line-height:1.25}table.c td,table.c th{padding:.45mm 2.4mm}table.c td:not(:first-child),table.c th:not(:first-child){text-align:right}.tot td{font-weight:700}
-.q{break-inside:avoid;padding:2.2mm 0 2.4mm;border-bottom:.6pt solid #999}.ask{margin-top:0}.no{font-weight:700;border:1.2pt solid #000;padding:0 1.6mm;margin-right:1mm}.t{color:#444}.ans{border-left:3pt solid #000;padding-left:3mm;margin-top:2mm}.note{font-size:10.5pt;color:#333}
-.box{border:1.4pt solid #000;padding:2.5mm 4mm;margin:3mm 0;break-inside:avoid}.test{break-inside:avoid;border:.8pt solid #000;padding:2mm 4mm 2.5mm;margin:3mm 0}.test h3{margin-top:0}
+.q{break-inside:avoid;padding:2.2mm 0 2.4mm;border-bottom:.6pt solid #999}.ask{margin-top:0}.no{font-weight:700;border:1.2pt solid #000;padding:0 1.6mm;margin-right:1mm}.t{color:#444}.ans{border-left:3pt solid #000;padding-left:3mm;margin-top:2mm}.note{font-size:10.5pt;color:#333;margin-top:1.1mm}
+sub,sup{line-height:0}.keep,.sol .think{break-after:avoid}.eq,.ans{break-before:avoid}.think{background:#efefef;padding:1.6mm 3.5mm;margin:1.5mm 0 2.5mm;font-size:11.3pt;break-inside:avoid}nav{break-after:page}nav a{color:inherit;text-decoration:none}.idx th:first-child{width:22mm}.idx td:last-child,.idx th:last-child{width:24mm;text-align:right}.box{border:1.4pt solid #000;padding:2.5mm 4mm;margin:3mm 0;break-inside:avoid}.test{break-inside:avoid;border:.8pt solid #000;padding:2mm 4mm 2.5mm;margin:3mm 0}.test h3{margin-top:0}
 .pics{display:flex;gap:3mm;margin:3mm 0;break-inside:avoid}figure{margin:0;flex:1;text-align:center}figcaption{font-size:10.5pt;font-weight:700}svg text{font:11px "Helvetica Neue",Arial}
 .src{font-size:10pt;font-weight:400;color:#444}.mk{float:right;font-weight:700;font-size:10.5pt;margin-left:3mm}.lost{font-size:11pt;border:.7pt dashed #000;padding:1mm 3mm;margin-top:2mm}.sol{break-inside:auto}.sol .ask{break-after:avoid}.sol p,.sol figure,.sol li,.lost{break-inside:avoid}.lost{break-before:avoid}.pics>div{flex:1}.sol .pics{align-items:center;margin:1.5mm 0}.part{margin:3mm 0 0}.exam{margin:0}.exam li{margin:1.5mm 0;break-inside:avoid}.exam{padding-left:0;list-style:none}'''
 
@@ -103,14 +106,33 @@ def check(body, questions, covers):
     gone=[f'{place}: {w}' for place,words in covers.items() for w in words if w.lower() not in text]
     assert not gone, f'not covered: {gone}'
     assert not re.search(r'\b(TODO|TBD|XXX)\b',body), 'unfinished text left in'
+    return [re.search(r'class="no">(?:★ )?([^<]+)<',s)[1] for s in re.findall(r'<section class="q.*?</section>',body,re.S) if 'class="think"' not in s]
+
+def index(body):
+    """Give every heading an id and list them. Returns the body and [(id, serial number, heading)]."""
+    rows=[]; a=b=0
+    def tag(h):
+        nonlocal a,b
+        if 'class="part"' in h[2]: return h[0]
+        if h[1]=='h2': a+=1; b=0
+        else: b+=1
+        text=re.sub(r'<[^>]+>','',re.sub(r'<span class="src">.*?</span>','',h[3])).strip()
+        rows.append((f'h{len(rows)}',f'{a}.{b}' if b else str(a),text)); return f'<{h[1]} id="{rows[-1][0]}"{h[2]}>{h[3]}</{h[1]}>'
+    return re.sub(r'<(h[23])\b([^>]*)>(.*?)</\1>',tag,body,flags=re.S),rows
 
 def build(out, title, footer, body, questions, covers={}):
-    """Check, write the HTML, print the PDF, then report pages that look nearly empty."""
-    check(body,questions,covers)
+    """Check, print once to learn the page of each heading, print again with the index filled in, then report nearly empty pages."""
+    bare=check(body,questions,covers)
     out=Path(out).resolve(); page=out.with_suffix('.html'); pdf=out.with_suffix('.pdf')
-    page.write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>{title}</title><style>{CSS.replace("FOOTER",footer)}</style><body>{body}</body></html>')
-    pdf.unlink(missing_ok=True)
-    subprocess.run([CHROME,'--headless=new','--disable-gpu','--no-pdf-header-footer',f'--print-to-pdf={pdf}',page.as_uri()],check=True,capture_output=True,timeout=90)
+    body,rows=index(body)
+    def render(at):
+        toc=''.join(f'<tr{"" if "." in no else " class=tot"}><td>{no}</td><td><a href="#{i}">{t}</a></td><td>{at.get(i,"")}</td></tr>' for i,no,t in rows)
+        page.write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>{title}</title><style>{CSS.replace("FOOTER",footer)}</style><body><nav><h2>Index</h2><table class="w idx"><tr><th>Sl. No.</th><th>Contents</th><th>Page No.</th></tr>{toc}</table></nav>{body}</body></html>')
+        pdf.unlink(missing_ok=True)
+        subprocess.run([CHROME,'--headless=new','--disable-gpu','--no-pdf-header-footer',f'--print-to-pdf={pdf}',page.as_uri()],check=True,capture_output=True,timeout=90)
+        return {i:int(n) for n,i in re.findall(r'^\s*(\d+) \[.*\] "(h\d+)"',subprocess.run(['pdfinfo','-dests',str(pdf)],check=True,capture_output=True,text=True).stdout,re.M)}
+    at=render({}); assert set(at)=={i for i,*_ in rows},'a heading has no page number'
+    assert render(at)==at,'page numbers moved after the index was filled in'
     pages=subprocess.run(['pdftotext','-layout',str(pdf),'-'],check=True,capture_output=True,text=True).stdout.split('\f')[:-1]
-    thin=[i+1 for i,p in enumerate(pages) if len(p.split())<60]
-    print(f'{pdf.name}: {len(pages)} pages, {len(questions)} questions, {sum(map(len,covers.values()))} source points covered', f'| nearly empty pages: {thin}' if thin else '')
+    thin=[i+1 for i,p in enumerate(pages) if i and len(p.split())<60]
+    print(f'{pdf.name}: {len(pages)} pages, {len(questions)} questions, {sum(map(len,covers.values()))} source points covered', f'| nearly empty pages: {thin}' if thin else '', f'| {len(bare)} solutions without a think box: {", ".join(bare)}' if bare else '')

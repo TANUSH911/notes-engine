@@ -9,6 +9,7 @@
 **Useful requests**
 - "Make the one-page revision for this unit."
 - "Add these 5 questions to the unit." (do not remake it)
+- "This part is not clear." (attach a screenshot) The engine fixes it everywhere in the unit and keeps the lesson for later units.
 - "My teacher does this step differently." (attach a photo)
 - After an exam: "Here is the paper. Compare it with the notes and update the engine."
 
@@ -21,10 +22,11 @@
 | File | What it holds |
 |---|---|
 | `SKILL.md` | The engine's steps and checks (the master prompt) |
+| `CONVENTIONS.md` | The 20 rules every PDF must follow, and the final audit |
 | `PROFILE.md` | How you learn |
 | `METHOD.md` | How notes are written, and the rules for each subject |
 | `LOG.md` | Decisions, mistakes in sources, your test results |
 | `notes.py` | Page design, diagrams, automatic checks, PDF |
 | One folder per unit | The content and its PDF |
 
-**In ChatGPT or a Claude Project:** upload the four `.md` files. The text rules carry over; the automatic checks and the PDF design do not.
+**In ChatGPT or a Claude Project:** upload `SKILL.md`, `CONVENTIONS.md`, `PROFILE.md`, `METHOD.md` and `LOG.md`. The text rules carry over; the automatic checks and the PDF design do not.

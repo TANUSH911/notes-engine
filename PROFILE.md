@@ -1,6 +1,6 @@
 # Learning profile
 
-Version 0.2 · 27 Dec 2026 · Drafted from files and past chats, then corrected by your answers.
+Version 0.3 · 28 Dec 2026 · Drafted from files and past chats, then corrected by your answers.
 Status: **Seen** = in your files or your own words. **Guess** = to be tested. Nothing here is final.
 
 ## Background (Seen)
@@ -19,8 +19,9 @@ Status: **Seen** = in your files or your own words. **Guess** = to be tested. No
 5. **I attach files without labels** (slides, handwritten notes, question banks, past papers). The engine works out what each one is.
 6. **Application matters most**, especially in DLC, DBMS and OOP.
 7. **Maths needs a formula list.**
-8. **One signature style of my own**, with themes. I will send references.
+8. **Clean black-and-white design**, no decoration (28 Dec, CONVENTIONS 19). Replaces my earlier wish for a signature style with themes.
 9. **Mostly printed.** So: paper-friendly margins, readable in black and white, no wasted pages.
+10. **Explain it, do not just list it.** (28 Dec) Nothing may appear suddenly. Good questions must be explained well enough that I see what they test, not only how they end.
 
 *Kept from the evidence:* the exam questions come first and their solutions start on the next page, so they can also be used as a self-test, because finding 8 shows clarity fading within days.
 
@@ -66,6 +67,10 @@ Maths idea 1: idea and hypotheses right, but the "ignore the sign" step was miss
 **9. A picture with real values on it fixed a rule that a sentence did not. (Guess, from one case)**
 Unit 4, idea 1: the sentence "ignore the sign" was missed; after a number line plus a one-line reason, 2/2, and you turned it into your own "range" rule.
 *Test:* idea 2 is taught picture-first. The picture and the reason were added together, so either could be the cause.
+
+**10. Correct notes can still fail you. (Seen, 28 Dec, your words)**
+Unit 5 had every topic and every answer right, and you still said the theory "is not so clear". A rule used −3y before any example had it, and II.2 and II.7 gave steps without the idea.
+*Use:* this corrects the guess in finding 8 that your notes "already explain well enough". It also narrows finding 3: short must not mean skipped steps.
 
 ## Not known yet
 

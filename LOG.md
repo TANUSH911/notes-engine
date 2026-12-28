@@ -20,12 +20,24 @@ To continue in a new chat, give it this whole folder and say: "Read all files, t
 | 11 | 27 Dec 2026 | Recall page replaced by exam-style questions with solutions, plus points to remember. Emphasis on application, fair difficulty | Learner's request; the three DBMS papers give 35 of 40 marks to applied or solved questions | Active |
 | 12 | 27 Dec 2026 | Solutions copy the teacher's handwritten format. Files arrive unlabelled and the engine sorts them | Learner's request; the teacher is the one who marks | Waiting for class notes |
 | 13 | 27 Dec 2026 | Maths units get a formula list | Learner's request | Active |
-| 14 | 27 Dec 2026 | One signature design with themes, replacing plain black-and-white as the only design | Learner's request | Waiting for references |
+| 14 | 27 Dec 2026 | One signature design with themes, replacing plain black-and-white as the only design | Learner's request | Replaced by 21 |
 | 15 | 27 Dec 2026 | Design for print | Learner prints most notes | Active |
 | 16 | 27 Dec 2026 | Two versions, not 4 modes: full notes and one-page revision. Pass/fail checks, no score out of 100. Replaces decisions 3 and 4 | One full format now covers learning, exam answers and practice | Active; one-page version not tested yet |
 | 17 | 27 Dec 2026 | Engine core built: `SKILL.md`, `notes.py`. Tested on DBMS deadlocks (5 pages). Maths Unit 4 rebuilt with it, text unchanged | Prototype on a second subject type | Active; not yet run in a fresh chat |
 | 18 | 28 Dec 2026 | Maths Unit 5, Combinatorics, made from the 26MA3BSDMS question bank alone (16 pages, all 28 questions, 5 exam questions, formula list) | Learner chose to start without class notes. Theory is standard textbook theory, labelled as added. Every answer confirmed by a second method in code | Done; redo the solution format when class notes arrive |
 | 19 | 28 Dec 2026 | Maths Unit 4 moved to the Unit 5 format (24 pages): one-page formula list, points to remember with t and χ² tables, 5 exam questions (35 marks) in place of the recall page | Learner asked for it. All 41 solved questions unchanged except a × sign in the four Poisson formulas. New answers confirmed with SciPy's own tests | Done; still the 23MA3BSSDM sheet, not the teacher's format |
+| 20 | 28 Dec 2026 | Maths Unit 5 theory and all solutions rewritten (16 pages became 25, because steps were added). Answers unchanged. New rules in METHOD ("Explain, do not just state"), a first-time reader pass and an "Understandable" check in SKILL, think boxes in `notes.py` | Learner feedback F1 to F4. The old checks tested coverage and correctness only, so unclear notes passed | Active; Maths Unit 4 and DBMS deadlocks still have the old style |
+| 21 | 28 Dec 2026 | The learner's 20 conventions added as `CONVENTIONS.md`; they win over METHOD. `notes.py` now makes the index with real page numbers and repeats each practice question above its solution. Black-and-white is the design | Learner's request (F5) | Active for new units. The three finished PDFs were made before this and are not updated |
+
+## Learner feedback
+
+| # | Date | Your words | General rule | Changed |
+|---|---|---|---|---|
+| F1 | 28 Dec 2026 | "theory is not so clear like, here if u suddenly talk about -3 then how are we supposed to understand all this?" (Unit 5, binomial) | Nothing appears before it is introduced. Example first, then the rule it teaches | METHOD, SKILL step 9, all Unit 5 theory |
+| F2 | 28 Dec 2026 | "the questions are very good and test our knowledge but you have not conveyed it properly" (II.2 and II.7) | Every solution first says what the question tests and how to see the method, then gives the exam answer. Every number says where it came from | METHOD, `think()` in `notes.py`, all Unit 5 solutions |
+| F3 | 28 Dec 2026 | "you have just made this pdf just for the sake of making it is it?" | Passing the checks is not the goal. The reader understanding it is | New "Understandable" check in SKILL |
+| F4 | 28 Dec 2026 | "record all my inputs, generalize them and update both the pdf and the engine" | Feedback always goes three places: LOG in your words, METHOD as a rule, and the unit itself | New section "When the learner gives feedback" in SKILL |
+| F5 | 28 Dec 2026 | "these are few conventions, add them to the instructions of the engine" (20 rules) | Rules for every PDF live in one file, and the final audit is compulsory | `CONVENTIONS.md`, SKILL steps 5, 10 and 11, METHOD order, `exam()` and `build()` in `notes.py` |
 
 ## Source errors found
 

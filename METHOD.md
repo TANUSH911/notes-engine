@@ -1,17 +1,19 @@
 # Learning methodology
 
-Version 0.2 · 27 Dec 2026 · Order, exam pattern, file reading, writing rules, subject rules, design, evidence.
+Version 0.3 · 28 Dec 2026 · Order, exam pattern, file reading, writing rules, subject rules, design, evidence.
 
 "Checked" = searched on 23 Dec 2026; I read abstracts and summaries, not full papers.
 "General knowledge" = not looked up yet, so treat as weaker.
 
-## Default order for every unit (from 27 Dec 2026)
+## Default order for every unit (CONVENTIONS 07)
 
-1. **Theory**, short and complete: idea, exam terms, how to choose the method, formulas.
-2. **Question bank solved**, every question, numbered as in the sheet, written the way it should appear in the exam. Mark the few that cover every method with a star, for when time is short.
-3. **Exam practice**, a few new questions set the way a fair BMSCE teacher would: not too hard, mostly application, with marks. Solutions start on the next page. A short "points to remember" list closes the unit.
-
-Maths units also get a **formula list**: formula, what each symbol means, when to use it.
+1. **Index**, made by `build()`. Right after it: subject, unit, topics covered, topics excluded.
+2. **Theory** that a first-time reader can follow: the question it answers, a tiny example, then the rule. See "Explain, do not just state". Difficult topics end with Common Mistakes.
+3. **Points to remember**, one short list.
+4. **Formula sheet**, for maths and wherever formulas exist: formula, meaning of each symbol, conditions, units, when to use it.
+5. **Question bank solved**, every question, numbered as in the sheet, written the way it should appear in the exam. Mark the few that cover every method with a star, for when time is short.
+6. **Exam practice**, a few new questions set the way a fair BMSCE teacher would: not too hard, mostly application, with marks. Labelled as made by the engine.
+7. **Practice solutions**, from the next page, each with its full question repeated above it.
 
 ### BMSCE CIE pattern (from three DBMS papers: Jul 2022, Feb 2024, Dec 2024)
 
@@ -38,6 +40,35 @@ Other subjects may differ. Check their papers first when attached.
 - Unreadable handwriting: ask, never guess.
 
 This fits the evidence for beginners: studying worked solutions before attempting problems [2], then retrieval at the end [1].
+
+## Explain, do not just state (from learner feedback, 28 Dec 2026)
+
+Correct and complete is not enough. The reader has only what is written above the line they are on.
+
+**Theory, in this order for every topic**
+
+1. **The question** this topic answers, in one plain sentence.
+2. **A tiny case** small enough to list or draw completely, so the answer can be seen without a formula.
+3. **The rule or formula**, shown to give the same answer as the tiny case.
+4. **Each twist on its own**, with its own small example first, then the rule it teaches.
+5. **How to recognise it** in a question, and the steps.
+
+**Nothing appears from nowhere**
+
+- Every number, symbol, letter and term is introduced before it is used. A rule that mentions (−3y) needs an example with −3y above it.
+- Say where each number in a solution comes from: "1 block + 23 letters = 24 items", not "24".
+- Say what a symbol means each time a new section starts using it. Never rely on a formula list further on.
+
+**Every solved question has two parts**
+
+1. **Think box** (`think()` in `notes.py`): *what it tests*, meaning the skill or trap the question was set for, and *how to think*, meaning the clue that gives the method and the idea in plain words.
+2. **Exam answer**: complete steps, as they should be written.
+
+- Good questions deserve the most explanation. If a question has an unusual twist (missing data, a bound instead of a value, a formula used backwards), explain the twist first.
+- Where possible, end with a check the reader can do: a list, a picture, a smallest case, or a rough size.
+- Questions of the same type still get a think box, but only for what is new in them.
+
+**Short means no wasted words. It never means skipped steps.**
 
 ## Writing rules
 
@@ -67,7 +98,7 @@ Only the Maths and DBMS rows have been tested so far.
 - A4, 12pt, wide margin on the binding side, black on white. Nothing depends on colour alone.
 - Bold only for words that earn marks. Boxes only for things to remember or to ask about.
 - Diagrams beside the text they explain, to save paper.
-- **Waiting:** the learner's own signature style and themes, from references. All styling sits in `CSS` in `notes.py`, so it changes in one place.
+- Full list: CONVENTIONS 19. All styling sits in `CSS` in `notes.py`, so it changes in one place.
 
 ## Evidence behind the method
 
