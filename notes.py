@@ -1,0 +1,116 @@
+"""Shared parts of the Notes Engine: page design, maths writing, question boxes, diagrams, checks and PDF.
+A unit's build.py imports this, writes its content and calls build()."""
+import html, re, subprocess
+from math import hypot
+from pathlib import Path
+
+CHROME='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+
+# ---------- maths ----------
+def m(s):
+    """Tiny maths markup -> MathML. {a//b} fraction, √{..} root, x_{..} sub, x^{..} sup, x̄ as xb."""
+    s=s.replace('-','−'); pos=0
+    def group():
+        nonlocal pos
+        assert s[pos]=='{',(s,pos); pos+=1; out=seq('}'); pos+=1; return out
+    def atom():
+        nonlocal pos
+        c=s[pos]
+        if c=='{':
+            pos+=1; a=seq('/}')
+            if s[pos]=='/': pos+=2; b=seq('}'); pos+=1; return f'<mfrac><mrow>{a}</mrow><mrow>{b}</mrow></mfrac>'
+            pos+=1; return f'<mrow>{a}</mrow>'
+        if c=='√': pos+=1; return f'<msqrt>{group()}</msqrt>'
+        n=re.match(r'\d[\d,]*(\.\d+)?%?',s[pos:])
+        if n: pos+=n.end(); return f'<mn>{n[0]}</mn>'
+        if s.startswith(('xb','db'),pos): pos+=2; return f'<mover><mi>{c}</mi><mo stretchy="false">¯</mo></mover>'
+        if c==' ': pos+=1; return ''
+        w=re.match(r'"([^"]*)"',s[pos:])
+        if w: pos+=w.end(); return '<mspace width="2em"></mspace>' if not w[1].strip() else f'<mtext>{w[1].replace(" ","&nbsp;")}</mtext>'
+        pos+=1
+        if c=='−' and (pos==1 or s[:pos-1].rstrip()[-1:] in '=({/'): return '<mo form="prefix" lspace="0" rspace="0">−</mo>'
+        return f'<mi>{c}</mi>' if c.isalpha() else f'<mo{" stretchy=\"false\"" if c in "()|" else ""}>{c.replace("<","&lt;").replace(">","&gt;")}</mo>'
+    def seq(end):
+        nonlocal pos
+        out=''
+        while pos<len(s) and s[pos] not in end:
+            a=atom()
+            sb=sp=None
+            while pos<len(s) and s[pos] in '_^':
+                k=s[pos]; pos+=1; g=f'<mrow>{group()}</mrow>'
+                if k=='_': sb=g
+                else: sp=g
+            if sb and sp: a=f'<msubsup>{a}{sb}{sp}</msubsup>'
+            elif sb: a=f'<msub>{a}{sb}</msub>'
+            elif sp: a=f'<msup>{a}{sp}</msup>'
+            out+=a
+        return out
+    return f'<math>{seq("")}</math>'
+def eq(s): return f'<div class="eq">{m(s).replace("<math>","<math displaystyle=\'true\'>").replace("<mfrac>","<mstyle displaystyle=\'true\' scriptlevel=\'0\'><mfrac>").replace("</mfrac>","</mfrac></mstyle>")}</div>'
+
+# ---------- blocks ----------
+def item(no,q,sol,ans,star=False,note=''):
+    return f'<section class="q"><p class="ask"><span class="no">{"★ " if star else ""}{no}</span> {q}</p>{sol}<p class="ans"><b>Answer:</b> {ans}</p>{f"<p class=note>{note}</p>" if note else ""}</section>'
+mk=lambda k:f'<span class="mk">{k}M</span>'   # marks for one step
+fl=lambda *r:'<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>'   # one row of the formula list
+def data(*rows): return '<table class="d">'+''.join('<tr><th>'+r[0]+'</th>'+''.join(f'<td>{v}</td>' for v in r[1].split())+'</tr>' for r in rows)+'</table>'
+
+def exam(parts):
+    """Exam practice: all questions first, solutions from the next page. parts: [(heading, [(no, marks, question, solution, how marks are lost)])]"""
+    ask=''.join(f'<h3 class="part">{h}</h3><ul class="exam">'+''.join(f'<li><span class="mk">{k} marks</span><b>{no}.</b> {q}</li>' for no,k,q,_,_ in qs)+'</ul>' for h,qs in parts)
+    sol=''.join(f'<section class="q sol"><p class="ask"><span class="mk">{k} marks</span><span class="no">{no}</span></p>{a}<p class="lost"><b>Marks are lost if</b> {lost}</p></section>' for _,qs in parts for no,k,_,a,lost in qs)
+    return f'<div style="break-inside:avoid"><h2 style="margin-top:8mm">Exam practice</h2><p>Set by the engine, not from a college paper. Solutions follow.</p>{ask}</div><h2 class="new">Solutions</h2>{sol}'
+
+def graph(pos, edges, title, boxes=(), w=200, h=100):
+    """Labelled arrows between circles (or boxes). edges: (from, to, label, dashed). Labels sit on the arrows."""
+    def rim(a,dx,dy):
+        k=min(30/abs(dx) if dx else 99,11/abs(dy) if dy else 99) if a in boxes else 14
+        return pos[a][0]+dx*k, pos[a][1]+dy*k
+    s=f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{title}">'
+    for a,b,label,dash in edges:
+        (x1,y1),(x2,y2)=pos[a],pos[b]; d=hypot(x2-x1,y2-y1); ux,uy=(x2-x1)/d,(y2-y1)/d
+        bend=22 if any(e[:2]==(b,a) for e in edges) else 0
+        cx,cy=(x1+x2)/2+uy*bend,(y1+y2)/2-ux*bend
+        def unit(x,y): k=hypot(cx-x,cy-y); return (cx-x)/k,(cy-y)/k
+        sx,sy=rim(a,*unit(x1,y1)); vx,vy=unit(x2,y2); ex,ey=rim(b,vx,vy)
+        s+=f'<path d="M{sx:.1f},{sy:.1f}Q{cx:.1f},{cy:.1f} {ex+vx*5:.1f},{ey+vy*5:.1f}" fill="none" stroke="#000" stroke-width="1.3"{" stroke-dasharray=\"4 3\"" if dash else ""}/>'
+        s+=f'<polygon points="{ex:.1f},{ey:.1f} {ex+vx*7-vy*3.2:.1f},{ey+vy*7+vx*3.2:.1f} {ex+vx*7+vy*3.2:.1f},{ey+vy*7-vx*3.2:.1f}"/>'
+        if label: s+=f'<text x="{(x1+x2)/2+uy*(bend/2+10):.1f}" y="{(y1+y2)/2-ux*(bend/2+10):.1f}" text-anchor="middle" dominant-baseline="central">{label}</text>'
+    for k,(x,y) in pos.items():
+        s+=(f'<rect x="{x-30}" y="{y-11}" width="60" height="22"' if k in boxes else f'<circle cx="{x}" cy="{y}" r="14"')+f' fill="#fff" stroke="#000" stroke-width="1.5"/><text x="{x}" y="{y+4}" text-anchor="middle" font-weight="700">{k}</text>'
+    return f'<figure>{s}</svg><figcaption>{title}</figcaption></figure>'
+
+# ---------- page design ----------
+CSS='''@page:right{margin-left:20mm;margin-right:12mm}@page:left{margin-left:12mm;margin-right:20mm}
+@page{size:A4;margin:15mm 16mm 16mm;@bottom-right{content:counter(page);font:10pt "Helvetica Neue",Arial}@bottom-left{content:"FOOTER";font:9pt "Helvetica Neue",Arial;color:#555}}
+*{box-sizing:border-box}body{font:12pt/1.4 "Helvetica Neue",Arial,sans-serif;color:#000;margin:0}
+h1{font-size:25pt;line-height:1.1;margin:0 0 2mm}h2{font-size:18pt;margin:0 0 3mm;border-bottom:2.5pt solid #000;padding-bottom:1.5mm;break-after:avoid}h2.new{break-before:page}
+h3{font-size:13.5pt;margin:6mm 0 1.5mm;break-after:avoid}p{margin:1.1mm 0}ul,ol{margin:1.5mm 0;padding-left:6mm}li{margin:.8mm 0}
+math{font-size:1.06em;font-family:"STIX Two Math","STIXGeneral",math}.eq{margin:1.4mm 0 1.4mm 5mm}.eq math{font-size:1em}td .eq{margin:.4mm 0}
+table{border-collapse:collapse;margin:2mm 0;break-inside:avoid}th,td{border:.7pt solid #000;padding:1mm 2.4mm;text-align:left;vertical-align:top}table.w{width:100%}table.w th{background:#e9e9e9}
+table.d{font-size:10.5pt}table.d td{text-align:center;padding:.7mm 1.7mm}table.c{margin:1.2mm 0 1.2mm 5mm;font-size:11pt;line-height:1.25}table.c td,table.c th{padding:.45mm 2.4mm}table.c td:not(:first-child),table.c th:not(:first-child){text-align:right}.tot td{font-weight:700}
+.q{break-inside:avoid;padding:2.2mm 0 2.4mm;border-bottom:.6pt solid #999}.ask{margin-top:0}.no{font-weight:700;border:1.2pt solid #000;padding:0 1.6mm;margin-right:1mm}.t{color:#444}.ans{border-left:3pt solid #000;padding-left:3mm;margin-top:2mm}.note{font-size:10.5pt;color:#333}
+.box{border:1.4pt solid #000;padding:2.5mm 4mm;margin:3mm 0;break-inside:avoid}.test{break-inside:avoid;border:.8pt solid #000;padding:2mm 4mm 2.5mm;margin:3mm 0}.test h3{margin-top:0}
+.pics{display:flex;gap:3mm;margin:3mm 0;break-inside:avoid}figure{margin:0;flex:1;text-align:center}figcaption{font-size:10.5pt;font-weight:700}svg text{font:11px "Helvetica Neue",Arial}
+.src{font-size:10pt;font-weight:400;color:#444}.mk{float:right;font-weight:700;font-size:10.5pt;margin-left:3mm}.lost{font-size:11pt;border:.7pt dashed #000;padding:1mm 3mm;margin-top:2mm}.sol{break-inside:auto}.sol .ask{break-after:avoid}.sol p,.sol figure,.sol li,.lost{break-inside:avoid}.lost{break-before:avoid}.pics>div{flex:1}.sol .pics{align-items:center;margin:1.5mm 0}.part{margin:3mm 0 0}.exam{margin:0}.exam li{margin:1.5mm 0;break-inside:avoid}.exam{padding-left:0;list-style:none}'''
+
+# ---------- checks and PDF ----------
+def check(body, questions, covers):
+    """Coverage gate. questions: ids that must each have one box. covers: {source place: words that must appear}."""
+    boxes=re.findall(r'class="no">(?:★ )?([^<]+)<',body)
+    assert sorted(boxes)==sorted(questions), f'question boxes differ: missing {set(questions)-set(boxes)}, extra {set(boxes)-set(questions)}, repeated {[b for b in set(boxes) if boxes.count(b)>1]}'
+    text=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',body))).lower()
+    gone=[f'{place}: {w}' for place,words in covers.items() for w in words if w.lower() not in text]
+    assert not gone, f'not covered: {gone}'
+    assert not re.search(r'\b(TODO|TBD|XXX)\b',body), 'unfinished text left in'
+
+def build(out, title, footer, body, questions, covers={}):
+    """Check, write the HTML, print the PDF, then report pages that look nearly empty."""
+    check(body,questions,covers)
+    out=Path(out).resolve(); page=out.with_suffix('.html'); pdf=out.with_suffix('.pdf')
+    page.write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>{title}</title><style>{CSS.replace("FOOTER",footer)}</style><body>{body}</body></html>')
+    pdf.unlink(missing_ok=True)
+    subprocess.run([CHROME,'--headless=new','--disable-gpu','--no-pdf-header-footer',f'--print-to-pdf={pdf}',page.as_uri()],check=True,capture_output=True,timeout=90)
+    pages=subprocess.run(['pdftotext','-layout',str(pdf),'-'],check=True,capture_output=True,text=True).stdout.split('\f')[:-1]
+    thin=[i+1 for i,p in enumerate(pages) if len(p.split())<60]
+    print(f'{pdf.name}: {len(pages)} pages, {len(questions)} questions, {sum(map(len,covers.values()))} source points covered', f'| nearly empty pages: {thin}' if thin else '')

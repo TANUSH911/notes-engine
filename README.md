@@ -1,0 +1,30 @@
+# How to use your Notes Engine
+
+1. Open a chat in Claude Code in this folder.
+2. Attach what you have: slides or PDF, class notes, question bank, past papers. No labels needed.
+3. Type, for example: **"Read SKILL.md and make notes for DLC Unit 3 from these files."**
+4. Check the one-line list of what it thinks each file is. Correct it if it is wrong.
+5. Print the PDF. Margins are wider on the binding side for double-sided printing.
+
+**Useful requests**
+- "Make the one-page revision for this unit."
+- "Add these 5 questions to the unit." (do not remake it)
+- "My teacher does this step differently." (attach a photo)
+- After an exam: "Here is the paper. Compare it with the notes and update the engine."
+
+**Photos of handwriting:** one page per photo, straight, in good light.
+
+**To rebuild a PDF on another Mac:** install Python 3, `pip3 install scipy`, Google Chrome and Poppler (`brew install poppler`). Then run `python3 maths-unit5/build.py`, or the `build.py` of any other unit.
+
+**What is what**
+
+| File | What it holds |
+|---|---|
+| `SKILL.md` | The engine's steps and checks (the master prompt) |
+| `PROFILE.md` | How you learn |
+| `METHOD.md` | How notes are written, and the rules for each subject |
+| `LOG.md` | Decisions, mistakes in sources, your test results |
+| `notes.py` | Page design, diagrams, automatic checks, PDF |
+| One folder per unit | The content and its PDF |
+
+**In ChatGPT or a Claude Project:** upload the four `.md` files. The text rules carry over; the automatic checks and the PDF design do not.

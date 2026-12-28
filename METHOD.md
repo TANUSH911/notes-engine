@@ -1,0 +1,99 @@
+# Learning methodology
+
+Version 0.2 · 27 Dec 2026 · Order, exam pattern, file reading, writing rules, subject rules, design, evidence.
+
+"Checked" = searched on 23 Dec 2026; I read abstracts and summaries, not full papers.
+"General knowledge" = not looked up yet, so treat as weaker.
+
+## Default order for every unit (from 27 Dec 2026)
+
+1. **Theory**, short and complete: idea, exam terms, how to choose the method, formulas.
+2. **Question bank solved**, every question, numbered as in the sheet, written the way it should appear in the exam. Mark the few that cover every method with a star, for when time is short.
+3. **Exam practice**, a few new questions set the way a fair BMSCE teacher would: not too hard, mostly application, with marks. Solutions start on the next page. A short "points to remember" list closes the unit.
+
+Maths units also get a **formula list**: formula, what each symbol means, when to use it.
+
+### BMSCE CIE pattern (from three DBMS papers: Jul 2022, Feb 2024, Dec 2024)
+
+| Part | Marks | Style |
+|---|---|---|
+| A | 5, no choice | Define, list, explain with an example |
+| B | 15, three questions of 5, no choice | "Analyze", "find the output", "identify", "complete the query" |
+| C | 20, two questions of 10, internal choice | Design or solve from a given situation |
+
+Other subjects may differ. Check their papers first when attached.
+
+### Reading the attached files
+
+| File | Used for |
+|---|---|
+| Slides, PDF, textbook | What to cover, and the facts |
+| Handwritten class notes | Solution format: step order, wording, layout, method the teacher uses |
+| Question bank | What to solve |
+| Past papers | Which topics carry marks, question style |
+
+- Say in one line what each file was taken to be, so a wrong guess is caught early.
+- If the class notes and the textbook use different methods, follow the class notes and mention the difference.
+- If the class notes contain a mistake, keep the format, correct the mistake and say so.
+- Unreadable handwriting: ask, never guess.
+
+This fits the evidence for beginners: studying worked solutions before attempting problems [2], then retrieval at the end [1].
+
+## Writing rules
+
+- One idea per block. Say why it exists, then the rule, then an example with real values.
+- Keep the exam term and explain it in plain words beside it.
+- Give every small rule its own line with its reason. Rules without a reason were the ones missed (PROFILE 7).
+- Use a picture when the content has structure, flow or position. Labels go on the picture. Never as decoration.
+- Compare things that get mixed up in one table, side by side.
+- One analogy only for a hard abstract idea.
+- After each exam solution, say how marks are lost. Base it on schemes and on LOG when possible.
+
+## Subject rules
+
+| Type | Theory shows | Solved answers show | Exam practice asks | Check with |
+|---|---|---|---|---|
+| Maths | How to choose the method, formula list | Every step, then the answer in words | New numbers, same methods as the bank | Code recomputes everything |
+| DBMS | Definitions, diagrams, comparison tables | Full query or full design; tables before and after | Given a table, schedule or requirement: analyze, trace, design | Run queries; code for keys, normal forms, schedules |
+| DLC | Circuit, truth table and working together | Step tables with every register or signal | Design a circuit, trace an algorithm, minimise | Code simulates the circuit or algorithm |
+| OOP and programming | Concept, smallest working program, its output | Complete program and output | Find the output, find the error, write a class for a situation | Compile and run it |
+| Data structures, algorithms | Idea, steps, picture after each step, cost | Trace on given data | Trace on new data, choose a structure and justify | Run it on the same data |
+| Pure theory | Short points sized to marks | Points, diagram, example | Apply it to a situation | Second read against the source |
+
+Only the Maths and DBMS rows have been tested so far.
+
+## Page design (print first)
+
+- A4, 12pt, wide margin on the binding side, black on white. Nothing depends on colour alone.
+- Bold only for words that earn marks. Boxes only for things to remember or to ask about.
+- Diagrams beside the text they explain, to save paper.
+- **Waiting:** the learner's own signature style and themes, from references. All styling sits in `CSS` in `notes.py`, so it changes in one place.
+
+## Evidence behind the method
+
+| Technique | Verdict | How the engine uses it | Basis |
+|---|---|---|---|
+| Active recall / retrieval practice | **Core** | Every topic ends with closed-book questions; answers on another page | Checked [1] |
+| Spaced repetition | **Core** | Retest next day, day 3, day 7 | Checked [1] |
+| Worked examples | **Core** for numericals, SQL, algorithms | Full solution, then one with steps missing, then one alone | Checked [2] |
+| Dual coding (words + diagram) | **Core** where content has structure or flow | Labels sit on the diagram, not in a separate key | Checked [3] |
+| Cognitive load | **Core**, as a rule for cutting | One idea per block; remove decoration | Checked [4] |
+| Elaborative interrogation ("why is this true?") | **Use** | One "why it exists" line per concept | Checked [1] |
+| Feynman technique (self-explanation) | **Use** | "Explain it to the examiner" prompt, at the end of a topic. Not inside worked examples: one meta-analysis found such prompts reduced their benefit [2] | Checked [1], as self-explanation |
+| Interleaving | **Use in Practice mode only** | Mix problem types that look alike; not for theory reading | Checked [5] |
+| Mind maps | **Use, but you draw it** | Engine gives a one-page map; you redraw it from memory | Checked [6] |
+| Analogies and stories | **Limited** | One per hard abstract idea, with where it breaks down. Never as decoration | Partly checked [4] |
+| Chunking | **Use** | Group long lists into 3-4 named parts | General knowledge |
+| Progressive disclosure | **Use** | One-line answer, then explanation, then exam depth | General knowledge |
+| Highlighting, summarising, rereading | **Do not rely on** | Bold only the words that earn marks | Checked [1] |
+| Matching a "learning style" | **Reject** | Format follows content, not a visual/verbal label | Checked [7] |
+
+## Sources
+
+1. Dunlosky et al. (2013): practice testing and distributed practice rated high utility; elaborative interrogation, self-explanation and interleaving moderate; highlighting, summarising and rereading low. https://www.pubmed.gov/26173288/
+2. Worked examples in mathematics, meta-analysis: medium effect, g = 0.48. https://link.springer.com/content/pdf/10.1007/s10648-023-09745-1.pdf
+3. Mayer, multimedia learning: consistent support for words with graphics and for labels placed next to the part they describe. https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-research-based-principles-for-designing-multimedia-instruction-mayer.pdf
+4. Interesting but irrelevant detail lowers learning (58 studies); the average harm looks small, and one 2021 study did not find it consistently. https://www.sciencedaily.com/releases/2020/03/200319103223.htm and https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8442593/
+5. Brunmair and Richter (2019): moderate overall (g = 0.42), small and variable for maths, caution for text. https://pubmed.ncbi.nlm.nih.gov/31556629/
+6. Schroeder et al. (2018): making concept maps g = 0.72, studying ready-made ones g = 0.43. https://link.springer.com/doi/10.1007/s10648-017-9403-9
+7. Hattie and O'Leary (2025): effect of matching instruction to style d = 0.04. https://link.springer.com/article/10.1007/s10648-025-10002-w
