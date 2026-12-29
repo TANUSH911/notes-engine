@@ -9,16 +9,16 @@ Read `CONVENTIONS.md`, `PROFILE.md`, `METHOD.md` and `LOG.md` in this folder fir
 
 ## Steps
 
-1. **Sort the files.** They arrive unlabelled. Open every one, including pictures inside slides, and say in one line what each was taken to be. Use the table in METHOD, "Reading the attached files".
+1. **Sort the files.** They arrive unlabelled. Open every one, including pictures inside slides, and say in one line what each was taken to be. Use the table in METHOD, "Reading the attached files". For slides also follow METHOD, "When the source is a slide deck".
 2. **List what must be covered.** Every topic, formula, figure and example, with its slide or page number. This list becomes `covers` in step 5. If the syllabus is attached, drop what is outside it and say so. If something is unclear, ask one question.
 3. **Weigh it.** Use past papers to see which topics carry marks. More marks, more space. No papers: say so, do not guess.
 4. **Copy the teacher's format** for solutions, from the handwritten class notes. None attached: use the format of the last finished unit and say so.
-5. **Write the unit** as `<subject>-<topic>/build.py`, using `notes.py`. Follow METHOD, "Explain, do not just state", for all theory and every solution. Start from the finished unit closest in type: `maths-unit5` (numerical, current format) or `dbms-deadlocks` (theory and application). Copy their code, not their order: they were made before `CONVENTIONS.md`. Use the order in CONVENTIONS 07.
-6. **Compute, do not recall.** Every number, traced table, query result or truth table comes from code that runs. Use `assert` for each conclusion written in words.
-7. **Run it.** `python3 build.py` stops if a question or a listed topic is missing. Then turn the PDF into images and look at every page: labels touching lines, broken symbols, half-empty pages, answers split badly.
+5. **Write the unit** as `<subject>-<topic>/build.py`, using `notes.py`. Follow METHOD, "Explain, do not just state", for all theory and every solution. Start from the finished unit closest in type: `maths-unit4` (numerical) or `dbms-unit3` (theory and application, with the shared helpers in `dbms.py`). `dbms-deadlocks` and `maths-unit5` were made before `CONVENTIONS.md`: copy their code, not their order. Plan the memory aids now, not at the end: METHOD, "Make it stay in memory".
+6. **Compute, do not recall.** Every number, traced table, query result or truth table comes from code that runs. Show enough digits in the middle steps that someone redoing them by hand gets the printed answer. Use `assert` for each conclusion written in words.
+7. **Run it.** `python3 build.py` stops if a question or a listed topic is missing. For a slide deck, `python3 inventory.py <unit> <deck.pptx>` then stops if a slide is neither used nor explained in the unit's `slide_notes.py`. Then turn the PDF into images and look at every page: labels touching lines, broken symbols, half-empty pages, answers split badly.
 8. **Fact pass.** Reread the finished text against the source, one claim at a time. Mark anything not in the source as "added". Put source mistakes in a box and in LOG.
-9. **First-time reader pass.** Read from page 1 as someone who missed every class. At each number, symbol, term and step ask: "where did this come from, and why this step?" If the answer is not above that line, fix it. `build.py` also lists solutions that have no think box; for a new unit that list must be empty.
-10. **Final audit.** Go through the checklist in CONVENTIONS 20, line by line, on the finished PDF. Fix every "no" and rebuild.
+9. **First-time reader pass.** On the finished PDF, not on the code. Read from page 1 as someone who missed every class. At each number, symbol, term and step ask: "where did this come from, and why this step?" If the answer is not above that line, fix it. `build.py` also lists solutions that have no think box; for a new unit that list must be empty.
+10. **Final audit.** Run `python3 audit.py <unit>`: it checks the index, its links, page numbers, practice questions above their solutions, A4 and colour. Then go through the checklist in CONVENTIONS 20, line by line, on the finished PDF. Fix every "no", rebuild, and look again at every page that changed.
 11. **Hand over** the PDF with: what was covered, what could not be solved or read, what to ask the teacher, and any audit line that could not be met. Update LOG.
 
 ## When the learner gives feedback
@@ -35,6 +35,7 @@ Read `CONVENTIONS.md`, `PROFILE.md`, `METHOD.md` and `LOG.md` in this folder fir
 | Coverage | Every in-syllabus item and every question bank question is there, or named as missing |
 | Accuracy | No claim contradicts the source without a note; every number was computed |
 | Understandable | A first-time reader can follow every line using only what is above it, and every solution says what the question tests and how to see the method |
+| Memorable | The unit has a map, a way to choose the method, things to redraw from memory, ★ questions and a recall plan |
 | Honesty | Added material, engine-made questions and source mistakes are all labelled |
 | Complete answers | Each solution can be written in the exam as it stands, with marks shown. No "see above" |
 | Teacher's format | Same steps, wording and layout as the class notes, when attached |

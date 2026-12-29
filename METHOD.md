@@ -1,6 +1,6 @@
 # Learning methodology
 
-Version 0.3 · 28 Dec 2026 · Order, exam pattern, file reading, writing rules, subject rules, design, evidence.
+Version 0.4 · 29 Dec 2026 · Order, exam pattern, file reading, slide decks, writing rules, memory, subject rules, design, evidence.
 
 "Checked" = searched on 23 Dec 2026; I read abstracts and summaries, not full papers.
 "General knowledge" = not looked up yet, so treat as weaker.
@@ -9,11 +9,11 @@ Version 0.3 · 28 Dec 2026 · Order, exam pattern, file reading, writing rules, 
 
 1. **Index**, made by `build()`. Right after it: subject, unit, topics covered, topics excluded.
 2. **Theory** that a first-time reader can follow: the question it answers, a tiny example, then the rule. See "Explain, do not just state". Difficult topics end with Common Mistakes.
-3. **Points to remember**, one short list.
+3. **Points to remember**, one short list, then what to redraw from memory. See "Make it stay in memory".
 4. **Formula sheet**, for maths and wherever formulas exist: formula, meaning of each symbol, conditions, units, when to use it.
 5. **Question bank solved**, every question, numbered as in the sheet, written the way it should appear in the exam. Mark the few that cover every method with a star, for when time is short.
 6. **Exam practice**, a few new questions set the way a fair BMSCE teacher would: not too hard, mostly application, with marks. Labelled as made by the engine.
-7. **Practice solutions**, from the next page, each with its full question repeated above it.
+7. **Practice solutions**, from the next page, each with its full question repeated above it. The recall plan closes the last page.
 
 ### BMSCE CIE pattern (from three DBMS papers: Jul 2022, Feb 2024, Dec 2024)
 
@@ -40,6 +40,15 @@ Other subjects may differ. Check their papers first when attached.
 - Unreadable handwriting: ask, never guess.
 
 This fits the evidence for beginners: studying worked solutions before attempting problems [2], then retrieval at the end [1].
+
+### When the source is a slide deck (from DBMS Units 2 and 3, 29 Dec 2026)
+
+- **Read every slide**: text, tables, pictures, scans, speaker notes, hidden slides. `inventory.py` keeps one row per slide. Each slide is used, or the reason for leaving it out is written down.
+- **Find the hidden questions.** Slides ask in titles, too: "Why do we remove...?", "Is this relation in 2NF?". Every one gets a full answer. Slides have no question numbers, so use unit and slide: U3-S147.
+- **A slide's answer is a claim, not a fact.** Recompute it from the slide's own data, including anything called "given", such as a list of keys. 27 boxes of corrections were needed in two decks.
+- **Show a correction as** *Slide says*, *Check*, *Correct*, beside the question it affects, and in LOG. Harmless slips go in one table, "Small slips on the slides". Say whether it was proved from the data or looked up in the textbook.
+- **Only a schema on the slide?** Add a few rows, labelled "added", so that each step has a visible result.
+- **Faint or missing part?** Say how it was read, and what changes if it is read differently.
 
 ## Explain, do not just state (from learner feedback, 28 Dec 2026)
 
@@ -70,6 +79,19 @@ Correct and complete is not enough. The reader has only what is written above th
 
 **Short means no wasted words. It never means skipped steps.**
 
+## Make it stay in memory (from learner feedback, 29 Dec 2026)
+
+Asked for in the learner's words: "very structured and in a way that I can remember everything". The parts are based on the evidence below; whether they work for this learner is not tested yet, so put recall scores in LOG.
+
+1. **One small example for the whole unit.** The same little table or situation carries every new idea, until it no longer fits. The teacher's example comes second.
+2. **A map at the start**, showing how the topics connect.
+3. **A way to choose the method**: a decision diagram, or a table from clue words to method ("every" means ÷, "not" means −).
+4. **A near miss beside each rule**: the case that looks right and is wrong.
+5. **Memory tricks with a reason.** Say why the trick works and where it stops. No reason, no trick.
+6. **Two tables after Points to remember**: "Redraw these from memory", and "Wrong result? Find the step".
+7. **About ten ★ questions**, each for a different skill.
+8. **A recall plan on the last page**: tomorrow, day 3, day 7, each naming what to redraw and which questions to solve with the notes closed.
+
 ## Writing rules
 
 - One idea per block. Say why it exists, then the rule, then an example with real values.
@@ -85,7 +107,7 @@ Correct and complete is not enough. The reader has only what is written above th
 | Type | Theory shows | Solved answers show | Exam practice asks | Check with |
 |---|---|---|---|---|
 | Maths | How to choose the method, formula list | Every step, then the answer in words | New numbers, same methods as the bank | Code recomputes everything |
-| DBMS | Definitions, diagrams, comparison tables | Full query or full design; tables before and after | Given a table, schedule or requirement: analyze, trace, design | Run queries; code for keys, normal forms, schedules |
+| DBMS | Definitions, diagrams, comparison tables | Full query or full design; the table after every step, and why a row was kept or rejected | Given a table, schedule or requirement: analyze, trace, design | Run queries; code for keys, normal forms, schedules |
 | DLC | Circuit, truth table and working together | Step tables with every register or signal | Design a circuit, trace an algorithm, minimise | Code simulates the circuit or algorithm |
 | OOP and programming | Concept, smallest working program, its output | Complete program and output | Find the output, find the error, write a class for a situation | Compile and run it |
 | Data structures, algorithms | Idea, steps, picture after each step, cost | Trace on given data | Trace on new data, choose a structure and justify | Run it on the same data |

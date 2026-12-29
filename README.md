@@ -15,7 +15,7 @@
 
 **Photos of handwriting:** one page per photo, straight, in good light.
 
-**To rebuild a PDF on another Mac:** install Python 3, `pip3 install scipy`, Google Chrome and Poppler (`brew install poppler`). Then run `python3 maths-unit5/build.py`, or the `build.py` of any other unit.
+**To rebuild a PDF on another Mac:** install Python 3, `pip3 install scipy python-pptx pillow`, Google Chrome and Poppler (`brew install poppler`). Then run `python3 maths-unit5/build.py`, or the `build.py` of any other unit.
 
 **What is what**
 
@@ -27,6 +27,9 @@
 | `METHOD.md` | How notes are written, and the rules for each subject |
 | `LOG.md` | Decisions, mistakes in sources, your test results |
 | `notes.py` | Page design, diagrams, automatic checks, PDF |
+| `dbms.py` | Extra helpers for DBMS units: tables, relational algebra, keys and normal forms |
+| `inventory.py` | Checks that no slide of a deck was skipped, and writes the unit's `slides.md` |
+| `audit.py` | Checks a finished PDF: index, links, page numbers, colour |
 | One folder per unit | The content and its PDF |
 
 **In ChatGPT or a Claude Project:** upload `SKILL.md`, `CONVENTIONS.md`, `PROFILE.md`, `METHOD.md` and `LOG.md`. The text rules carry over; the automatic checks and the PDF design do not.

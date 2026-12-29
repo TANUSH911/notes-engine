@@ -27,7 +27,13 @@ To continue in a new chat, give it this whole folder and say: "Read all files, t
 | 18 | 28 Dec 2026 | Maths Unit 5, Combinatorics, made from the 26MA3BSDMS question bank alone (16 pages, all 28 questions, 5 exam questions, formula list) | Learner chose to start without class notes. Theory is standard textbook theory, labelled as added. Every answer confirmed by a second method in code | Done; redo the solution format when class notes arrive |
 | 19 | 28 Dec 2026 | Maths Unit 4 moved to the Unit 5 format (24 pages): one-page formula list, points to remember with t and χ² tables, 5 exam questions (35 marks) in place of the recall page | Learner asked for it. All 41 solved questions unchanged except a × sign in the four Poisson formulas. New answers confirmed with SciPy's own tests | Done; still the 23MA3BSSDM sheet, not the teacher's format |
 | 20 | 28 Dec 2026 | Maths Unit 5 theory and all solutions rewritten (16 pages became 25, because steps were added). Answers unchanged. New rules in METHOD ("Explain, do not just state"), a first-time reader pass and an "Understandable" check in SKILL, think boxes in `notes.py` | Learner feedback F1 to F4. The old checks tested coverage and correctness only, so unclear notes passed | Active; Maths Unit 4 and DBMS deadlocks still have the old style |
-| 21 | 28 Dec 2026 | The learner's 20 conventions added as `CONVENTIONS.md`; they win over METHOD. `notes.py` now makes the index with real page numbers and repeats each practice question above its solution. Black-and-white is the design | Learner's request (F5) | Active for new units. The three finished PDFs were made before this and are not updated |
+| 21 | 28 Dec 2026 | The learner's 20 conventions added as `CONVENTIONS.md`; they win over METHOD. `notes.py` now makes the index with real page numbers and repeats each practice question above its solution. Black-and-white is the design | Learner's request (F5) | Active for new units. Unit 4 was rebuilt under it (22). Maths Unit 5 and DBMS deadlocks were made before it and are not updated |
+| 22 | 28 Dec 2026 | Maths Unit 4 rebuilt from the sheet under all 20 conventions (24 pages became 35): index, syllabus box, theory from small examples, method flowchart, Common Mistakes, full question wording, think box, five numbered steps and a picture for every test. II.2G added from the 23 Dec guide, because II.2 cannot be solved. Shared helpers moved into `notes.py`; a question now always stays on the same page as its think box | Learner chose Unit 4 over updating Unit 5. All decisions the same as before. Answers solved again from the sheet with SciPy, every printed equation recalculated, every number in the questions compared with the sheet | Active; the first unit made under `CONVENTIONS.md`. Waiting for the learner to read it |
+| 23 | 29 Dec 2026 | DBMS Unit 2, Relational Algebra, made from `Unit2-Relational-Algebra.pptx` (109 slides): 53 pages, 28 slide questions and subparts, 6 added practice questions, 9 starred. Query-writing flowchart, clue-word table, redraw list and a 3-day recall plan added for memory | Asked for in `DBMS-Notes-Engine-Prompt.md`. All 20 conventions. Every printed result computed in Python, and the printed SQL run in SQLite | Active. Waiting for the learner to read it |
+| 24 | 29 Dec 2026 | DBMS Unit 3, Normal Forms, made from `Unit3-NormalForms.pptx` (216 slides): 64 pages, 44 slide questions and subparts, 6 added practice questions, 10 starred. One small college table is used from page 3 up to 3NF; three decision diagrams | Same request. Closures, keys, normal forms, lossless and preservation tests computed in `solve.py` | Active. Waiting for the learner to read it |
+| 25 | 29 Dec 2026 | New shared files: `dbms.py` (tables, relational algebra, FD tools, diagrams, with a self-check) and `inventory.py` (one row per slide, stops if a slide is neither used nor explained) | Both DBMS units need them, and later DBMS units will too | Active |
+| 26 | 29 Dec 2026 | LibreOffice is not installed. Decks were rendered with macOS Quick Look, plus an own Chrome rendering of the 20 Unit 2 slides that Quick Look dropped | Fallback allowed by the prompt. Slide text and notes were read straight from the pptx, so only pictures depend on it | Fallback, slides may look slightly different from PowerPoint |
+| 27 | 29 Dec 2026 | Instructions updated from the two DBMS units: slide-deck rules and memory rules in METHOD, a "Memorable" check in SKILL, and `audit.py`, which does the mechanical half of the final audit | Learner's request. The checks were made with throwaway scripts before, so the next unit could not have repeated them | Active. The memory rules still need recall scores |
 
 ## Learner feedback
 
@@ -38,6 +44,7 @@ To continue in a new chat, give it this whole folder and say: "Read all files, t
 | F3 | 28 Dec 2026 | "you have just made this pdf just for the sake of making it is it?" | Passing the checks is not the goal. The reader understanding it is | New "Understandable" check in SKILL |
 | F4 | 28 Dec 2026 | "record all my inputs, generalize them and update both the pdf and the engine" | Feedback always goes three places: LOG in your words, METHOD as a rule, and the unit itself | New section "When the learner gives feedback" in SKILL |
 | F5 | 28 Dec 2026 | "these are few conventions, add them to the instructions of the engine" (20 rules) | Rules for every PDF live in one file, and the final audit is compulsory | `CONVENTIONS.md`, SKILL steps 5, 10 and 11, METHOD order, `exam()` and `build()` in `notes.py` |
+| F6 | 28 Dec 2026 | "i want the notes to be flawless ... read these notes and find things which you don't understand, then correct and improvise the notes, think of what might be added to make the notes more understandable for new students. It should be very structured and in a way that I can remember everything" (DBMS Units 2 and 3) | The first-time reader pass is done on the finished PDF, page by page, and what it finds is fixed. Every unit ends with things to redraw from memory and a recall plan | METHOD, "Make it stay in memory", and the "Memorable" check in SKILL. Both DBMS units: words defined before use (SQL, domain, NULL, foreign key, natural join), missing row in the 1NF example, two unanswered "why" questions added (U3-S160, U3-S164) |
 
 ## Source errors found
 
@@ -47,14 +54,45 @@ To continue in a new chat, give it this whole folder and say: "Read all files, t
 | Unit 4 sheet (23MA3BSSDM), Section II Q2 | Mean and S.D. of the old pesticide are missing, so it cannot be solved | Ask the teacher |
 | Unit 4 sheet, all left-tailed tests | Prints accept if z > z_alpha and t > t_alpha | z > -z_alpha and t > -t_alpha |
 | DBMS Unit 4.pptx, slide 246 | Says wound-wait may starve a younger transaction. Slide 242 restarts it with the same timestamp, so it eventually becomes the oldest and is never aborted | Reasoned from slide 242, not checked in the textbook. Ask the teacher |
+| DBMS Unit 2 deck, slide 11, 16 to 18 | Calls the operator "phi" and says projection takes a predicate | It is pi. It takes attributes. Only sigma takes a predicate |
+| DBMS Unit 2 deck, slide 12 | Sigma "stands for selection predicate" | Sigma is the operator, the subscript is the predicate |
+| DBMS Unit 2 deck, slide 28 | "After 3 pm" written as Time >= 15 | Time > 15 |
+| DBMS Unit 2 deck, slide 31 | Rename list has 3 names for 4 attributes; SQL without commas | Project first, then rename |
+| DBMS Unit 2 deck, slide 66 to 68 | Final projection missing; Avinash has no number | Add the projection; first row is 554 Avinash |
+| DBMS Unit 2 deck, slide 71, 72, notes of 74 to 76 | Division keeps the common attributes | It keeps the attributes of A that are not in B |
+| DBMS Unit 2 deck, slide 79, 80 | Division on c_name fails if two customers share a name | Divide on cid, look up the name last |
+| DBMS Unit 2 deck, slide 89 | Rename list misses EMP-ID | Four names for four columns |
+| DBMS Unit 2 deck, slide 97, 98 | "Exceeded 10000" also lists a trip of exactly 10000; temp2 undefined | Only trip 12; the amount comes from temp1 |
+| DBMS Unit 2 deck, slide 103 | Producer query misses titles that are not in Movies | Right only if every title is in Movies; other version given |
+| DBMS Unit 3 deck, slide 5 | Five normal forms | Six names; BCNF is not numbered |
+| DBMS Unit 3 deck, slide 44 | B -> C "YES" with the wrong tuple pairs | May hold; compare tuples 1, 5 and 4, 6 |
+| DBMS Unit 3 deck, slide 50, 51 | roll_no -> {name, age} called multivalued | An ordinary FD; the MVD of 4NF is different |
+| DBMS Unit 3 deck, slide 61, 69 | Superkey is a set of keys; candidate keys are single columns | A set of attributes; a candidate key may have several |
+| DBMS Unit 3 deck, slide 78 | Essential attributes determine the rest | True only if their closure is R |
+| DBMS Unit 3 deck, slide 90 | Only ABD given as key | ABD, ACD and ADE |
+| DBMS Unit 3 deck, slide 106 | DNUMBER -> DLOCATIONS is an FD | Several locations for one number, so it is multivalued |
+| DBMS Unit 3 deck, slide 131 | Part of the primary key may be NULL; AB is the key | No part may be NULL; AB is a key only if AB -> D is added |
+| DBMS Unit 3 deck, slide 141 notes, 146, 214 | 3NF forbids only "non-prime by non-prime" | Formal test: X superkey or A prime (R(M,N,O,P) shows the gap) |
+| DBMS Unit 3 deck, slide 147 | No partial dependency | A -> DE and B -> F are partial |
+| DBMS Unit 3 deck, slide 179 | BC is a candidate key | BC+ = {B, C}. Keys are AB and BD |
+| DBMS Unit 3 deck, slide 181, 210 | Every determinant is a candidate key | Of a non-trivial FD, a superkey (slide 175 is right) |
+| DBMS Unit 3 deck, slide 184 | Only StudNo underlined | Key is {StudNo, Advisor} |
+| DBMS Unit 3 deck, slide 186, 210 | 4NF allows no MVD at all | No non-trivial MVD whose left side is not a superkey |
+| DBMS Unit 3 deck, slide 199 | 5NF = Projected Normal Form | Project-Join Normal Form |
+| DBMS Unit 3 deck, slide 200, 204 | Rule does not fit the rows; the table is called 5NF | Rule needs a third condition; R1, R2, R3 are in 5NF, ACP is not if the rule holds |
+| DBMS Units 2 and 3 decks | Small slips (spelling, headings, names) | Listed in the "Small slips" table of each PDF |
 
 ## Open questions
 
 - Maths Unit 5: does the teacher write nCr, C(n, r) or stacked brackets, and use the d(n) recurrence or the full series? II.6 was read as "no letter has all its copies together".
 - The DBMS syllabus on file is dated 15 Nov 2023. Your Unit 5 notes include distributed, cloud, in-memory and IoT databases, which it does not list. Need the current syllabus.
 - Maths: date of the next exam, and which units it covers.
-- Maths Unit 4: which question bank is current? The sheet on file is 23MA3BSSDM; the 23 Dec guide follows a newer one (26MA3BSDMS) with 8 questions the sheet does not have.
+- Maths Unit 4: which question bank is current? The sheet on file is 23MA3BSSDM; the 23 Dec guide follows a newer one (26MA3BSDMS) with 8 questions the sheet does not have. The guide prints only one of them in full (II.2, now II.2G in the notes). For the other 7 it has only answers, so the new sheet is needed.
 - F-test with a two-sided H1: 5% table (as the sheet says) or 2.5%? It changes the answer to VI.1.
+- DBMS Units 2 and 3: no syllabus, question bank, marking scheme or class notes were supplied. Marks on the practice questions are suggestions, and the answer format is ours. ER modelling is not in the Unit 2 deck; minimal cover and 3NF synthesis are not in the Unit 3 deck. Are they examined?
+- DBMS Unit 3, slide 153 (scan): the arrow into Emp_name is faint. Read as Emp_no -> Emp_name.
+- DBMS Unit 3, slide 131: the notes assume AB -> D, because the two given FDs do not reach D.
+- DBMS corrections above were proved from the slides' own data or by computation, not checked in the textbook. Ask the teacher which wording to use in the exam.
 
 ## Test scores
 

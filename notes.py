@@ -50,7 +50,9 @@ def eq(s): return f'<div class="eq">{m(s).replace("<math>","<math displaystyle=\
 
 # ---------- blocks ----------
 def item(no,q,sol,ans,star=False,note=''):
-    return f'<section class="q"><p class="ask"><span class="no">{"★ " if star else ""}{no}</span> {q}</p>{sol}<p class="ans"><b>Answer:</b> {ans}</p>{f"<div class=note>{note}</div>" if note else ""}</section>'
+    top=f'<p class="ask"><span class="no">{"★ " if star else ""}{no}</span> {q}</p>'
+    if sol.startswith('<div class="think">'): k=sol.index('</div>')+6; top=f'<div class="top">{top}{sol[:k]}</div>'; sol=sol[k:]   # a question never sits on another page than its think box
+    return f'<section class="q">{top}{sol}<p class="ans"><b>Answer:</b> {ans}</p>{f"<div class=note>{note}</div>" if note else ""}</section>'
 def think(tests,how):
     """Grey box before a solution: what the question tests and how to see the method. Not part of the exam answer."""
     return f'<div class="think"><p><b>What it tests:</b> {tests}</p><p><b>How to think:</b> {how}</p></div>'
@@ -58,11 +60,22 @@ mk=lambda k:f'<span class="mk">{k}M</span>'   # marks for one step
 fl=lambda *r:'<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>'   # one row of the formula list
 def data(*rows): return '<table class="d">'+''.join('<tr><th>'+r[0]+'</th>'+''.join(f'<td>{v}</td>' for v in r[1].split())+'</tr>' for r in rows)+'</table>'
 
+def p(*t): return ''.join(f'<p>{x}</p>' for x in t)
+ul=lambda *t:'<ul>'+''.join(f'<li>{x}</li>' for x in t)+'</ul>'
+ol=lambda *t:ul(*t).replace('ul>','ol>')
+nb=lambda s:s.replace(' ','&nbsp;')   # keep a short expression on one line
+box=lambda *t:'<div class="box">'+''.join(t)+'</div>'
+def tab(head,*rows,w=()):
+    """Full-width table. w: column widths in %."""
+    th=''.join(f'<th{f" style=\"width:{w[i]}%\"" if i<len(w) else ""}>{h}</th>' for i,h in enumerate(head))
+    return f'<table class="w"><tr>{th}</tr>'+''.join(fl(*r) for r in rows)+'</table>'
+def side(text,pic,k=1.6): return f'<div class="pics" style="align-items:center"><div style="flex:{k}">{text}</div>{pic}</div>'
+
 def exam(parts):
     """Exam practice: all questions first, then solutions from the next page, each with its question repeated. parts: [(heading, [(no, marks, question, solution, how marks are lost)])]"""
     ask=''.join(f'<h3 class="part">{h}</h3><ul class="exam">'+''.join(f'<li><span class="mk">{k} marks</span><b>{no}.</b> {q}</li>' for no,k,q,_,_ in qs)+'</ul>' for h,qs in parts)
     sol=''.join(f'<section class="q sol"><div class="ask"><span class="mk">{k} marks</span><span class="no">{no}</span> {q}</div>{a}<p class="lost"><b>Marks are lost if</b> {lost}</p></section>' for _,qs in parts for no,k,q,a,lost in qs)
-    return f'<div style="break-inside:avoid"><h2 style="margin-top:8mm">Exam practice</h2><p>Set by the engine, not from a college paper. Solutions follow.</p>{ask}</div><h2 class="new">Solutions</h2>{sol}'
+    return f'<div style="break-inside:avoid"><h2 style="margin-top:8mm">Exam practice</h2><p>Set by the engine, not from a college paper. Solutions follow.</p>{ask}</div><h2 class="new">Practice solutions</h2>{sol}'
 
 def graph(pos, edges, title, boxes=(), w=200, h=100):
     """Labelled arrows between circles (or boxes). edges: (from, to, label, dashed). Labels sit on the arrows."""
@@ -93,9 +106,9 @@ math{font-size:1.06em;font-family:"STIX Two Math","STIXGeneral",math}.eq{margin:
 table{border-collapse:collapse;margin:2mm 0;break-inside:avoid}th,td{border:.7pt solid #000;padding:1mm 2.4mm;text-align:left;vertical-align:top}table.w{width:100%}table.w th{background:#e9e9e9}
 table.d{font-size:10.5pt}table.d td{text-align:center;padding:.7mm 1.7mm}table.c{margin:1.2mm 0 1.2mm 5mm;font-size:11pt;line-height:1.25}table.c td,table.c th{padding:.45mm 2.4mm}table.c td:not(:first-child),table.c th:not(:first-child){text-align:right}.tot td{font-weight:700}
 .q{break-inside:avoid;padding:2.2mm 0 2.4mm;border-bottom:.6pt solid #999}.ask{margin-top:0}.no{font-weight:700;border:1.2pt solid #000;padding:0 1.6mm;margin-right:1mm}.t{color:#444}.ans{border-left:3pt solid #000;padding-left:3mm;margin-top:2mm}.note{font-size:10.5pt;color:#333;margin-top:1.1mm}
-sub,sup{line-height:0}.keep,.sol .think{break-after:avoid}.eq,.ans{break-before:avoid}.think{background:#efefef;padding:1.6mm 3.5mm;margin:1.5mm 0 2.5mm;font-size:11.3pt;break-inside:avoid}nav{break-after:page}nav a{color:inherit;text-decoration:none}.idx th:first-child{width:22mm}.idx td:last-child,.idx th:last-child{width:24mm;text-align:right}.box{border:1.4pt solid #000;padding:2.5mm 4mm;margin:3mm 0;break-inside:avoid}.test{break-inside:avoid;border:.8pt solid #000;padding:2mm 4mm 2.5mm;margin:3mm 0}.test h3{margin-top:0}
+sub,sup{line-height:0}.keep,.sol .think,.top{break-after:avoid}.top{break-inside:avoid}.eq,.ans{break-before:avoid}.think{background:#efefef;padding:1.6mm 3.5mm;margin:1.5mm 0 2.5mm;font-size:11.3pt;break-inside:avoid}nav{break-after:page}nav a{color:inherit;text-decoration:none}.idx th:first-child{width:22mm}.idx td:last-child,.idx th:last-child{width:24mm;text-align:right}.box{border:1.4pt solid #000;padding:2.5mm 4mm;margin:3mm 0;break-inside:avoid}.test{break-inside:avoid;border:.8pt solid #000;padding:2mm 4mm 2.5mm;margin:3mm 0}.test h3{margin-top:0}
 .pics{display:flex;gap:3mm;margin:3mm 0;break-inside:avoid}figure{margin:0;flex:1;text-align:center}figcaption{font-size:10.5pt;font-weight:700}svg text{font:11px "Helvetica Neue",Arial}
-.src{font-size:10pt;font-weight:400;color:#444}.mk{float:right;font-weight:700;font-size:10.5pt;margin-left:3mm}.lost{font-size:11pt;border:.7pt dashed #000;padding:1mm 3mm;margin-top:2mm}.sol{break-inside:auto}.sol .ask{break-after:avoid}.sol p,.sol figure,.sol li,.lost{break-inside:avoid}.lost{break-before:avoid}.pics>div{flex:1}.sol .pics{align-items:center;margin:1.5mm 0}.part{margin:3mm 0 0}.exam{margin:0}.exam li{margin:1.5mm 0;break-inside:avoid}.exam{padding-left:0;list-style:none}'''
+.src{font-size:10pt;font-weight:400;color:#444}.mk{float:right;font-weight:700;font-size:10.5pt;margin-left:3mm}.fin{border:1.2pt solid #000;padding:0 1.8mm;font-weight:700;white-space:nowrap}.lost{font-size:11pt;border:.7pt dashed #000;padding:1mm 3mm;margin-top:2mm}.sol{break-inside:auto}.sol .ask{break-after:avoid}.sol p,.sol figure,.sol li,.lost{break-inside:avoid}.lost{break-before:avoid}.pics>div{flex:1}.sol .pics{align-items:center;margin:1.5mm 0}.part{margin:3mm 0 0}.exam{margin:0}.exam li{margin:1.5mm 0;break-inside:avoid}.exam{padding-left:0;list-style:none}'''
 
 # ---------- checks and PDF ----------
 def check(body, questions, covers):

@@ -4,7 +4,7 @@ from math import comb as C, factorial as F
 from itertools import combinations, permutations
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
-from notes import m, eq, item, exam, build, mk, fl, think
+from notes import m, eq, item, exam, build, mk, fl, think, p, ul, ol, nb, box, tab, side
 from solve import Q, X, B, POLY, d, catalan, multinom, rook, mul, add, squares, coef, multiset
 
 # ---------- pictures ----------
@@ -51,7 +51,6 @@ def venn(names,v,cap,out=''):
 def poly(p): return ' + '.join((str(a) if a>1 or i==0 else '')+('' if i==0 else 'x' if i==1 else f'x^{{{i}}}') for i,a in enumerate(p) if a)
 def P(p): return m(poly(p))
 def num(v): return str(v).replace('-','−')
-def p(*t): return ''.join(f'<p>{x}</p>' for x in t)
 def r_of(rows,labels): return rook({(i,j) for i,r in enumerate(rows) for j,ch in enumerate(r) if ch in labels})
 def r2_rows(rows):
     """Row-pair counts for r2: [(row, row, squares, squares, shared columns)]."""
@@ -61,15 +60,6 @@ L3=[1,3,1]; SQ=[1,4,2]; ONE=[1,1]; TWO=[1,2]
 assert r_of(['12','3#'],'123')==L3 and r_of(['12','34'],'1234')==SQ and r_of(['12'],'12')==TWO
 
 # ---------- Part 1 ----------
-ul=lambda *t:'<ul>'+''.join(f'<li>{x}</li>' for x in t)+'</ul>'
-ol=lambda *t:ul(*t).replace('ul>','ol>')
-nb=lambda s:s.replace(' ','&nbsp;')   # keep a short expression on one line
-box=lambda *t:'<div class="box">'+''.join(t)+'</div>'
-def tab(head,*rows,w=()):
-    """Full-width table. w: column widths in %."""
-    th=''.join(f'<th{f" style=\"width:{w[i]}%\"" if i<len(w) else ""}>{h}</th>' for i,h in enumerate(head))
-    return f'<table class="w"><tr>{th}</tr>'+''.join(fl(*r) for r in rows)+'</table>'
-def side(text,pic,k=1.6): return f'<div class="pics" style="align-items:center"><div style="flex:{k}">{text}</div>{pic}</div>'
 def times(a,b):
     """Multiply two polynomials on paper: one row for each term of a."""
     n=len(a)+len(b)-1; t=mul(a,b); assert len(t)==n
