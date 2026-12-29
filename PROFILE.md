@@ -22,6 +22,7 @@ Status: **Seen** = in your files or your own words. **Guess** = to be tested. No
 8. **Clean black-and-white design**, no decoration (28 Dec, CONVENTIONS 19). Replaces my earlier wish for a signature style with themes.
 9. **Mostly printed.** So: paper-friendly margins, readable in black and white, no wasted pages.
 10. **Explain it, do not just list it.** (28 Dec) Nothing may appear suddenly. Good questions must be explained well enough that I see what they test, not only how they end.
+11. **Fractions are stacked**, never written with a slash (29 Dec, CONVENTIONS 21).
 
 *Kept from the evidence:* the exam questions come first and their solutions start on the next page, so they can also be used as a self-test, because finding 8 shows clarity fading within days.
 

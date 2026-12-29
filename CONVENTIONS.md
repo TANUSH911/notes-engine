@@ -1,6 +1,6 @@
 # Conventions for every set of notes
 
-Version 1.0 · 28 Dec 2026 · Set by the learner. If METHOD or an older unit differs, this file wins.
+Version 1.1 · 29 Dec 2026 · Rules 1 to 20 and 21 set by the learner; 22 to 27 generalised from the review of Maths Unit 4 that the learner sent and approved. If METHOD or an older unit differs, this file wins.
 
 ## A. Structure and organisation
 
@@ -80,7 +80,7 @@ Version 1.0 · 28 Dec 2026 · Set by the learner. If METHOD or an older unit dif
 **19. Maintain professional page formatting.**
 
 - Clean black-and-white design
-- Readable 12-point body text
+- Readable 12-point body text, measured in the finished PDF. One line that is too wide makes the browser shrink the whole document, so no line may pass the margin
 - Clear mathematical notation
 - Consistent heading hierarchy
 - Proper margins for binding
@@ -88,7 +88,26 @@ Version 1.0 · 28 Dec 2026 · Set by the learner. If METHOD or an older unit dif
 - No overlapping text or diagrams
 - No unnecessarily empty pages
 - No question stranded at the bottom of a page
+- A solution that runs onto a new page repeats its question number and title at the top (`split=True` in `item()`)
 - No unnecessary decorative elements
+
+## F. Mathematics and evidence
+
+**21. Stack every fraction.** The numerator stands above the line and the denominator below it. Never write a fraction with "/", in formulas, tables, text or hints, also when one fraction stands inside another. In code: `{a//b}` inside `m()` or `eq()`. A slash stays only between words, such as calories/ton, when the source prints it.
+
+**22. Claim only what the data support.** A result that is not significant does not prove that nothing changed. Write "there is not enough evidence of a decrease", not "there is no decrease". Give the level, the decision in the teacher's words (accept or reject H₀), then one sentence in the language of the question. The same care applies outside statistics: rows in a table can disprove a rule, never prove it.
+
+**23. Show where every value comes from.** Each important value is recognisable as given, calculated, assumed or looked up. The first example of each method starts with **Given** and **Find**. An assumed value (such as 5% when no level is printed) is called assumed at the place where it is used.
+
+**24. Teach how to read every table.** If a solution takes a number from a printed table, the theory shows a real part of that table with the row, the column and the result marked, and says what the table's heading means.
+
+**25. Make the student choose.** The think box gives the clue and asks the question. It never gives away the calculated value or the decision. Every unit with more than one method has a mixed set: no section names, no hints, and the answer is the method and the reason, before any calculation.
+
+**26. When two conventions give different answers, say so before the calculation.** Show both results side by side. The teacher's or question bank's convention is the exam answer until the teacher confirms another. The other one is named, with its reason.
+
+**27. Call a shortcut a shortcut.** A rule of thumb from the course (such as "30 or more values: z") is used, and its limits are stated once: when it is exact, when it is an approximation, and which case breaks it. An assumption of a method (such as equal variances) is written as an assumption, not as something the previous test proved.
+
+## G. Final audit
 
 **20. Conduct a compulsory final audit.** Before delivering any PDF, check every line below. Fix each "no". What cannot be fixed is told to the learner.
 
@@ -102,3 +121,8 @@ Version 1.0 · 28 Dec 2026 · Set by the learner. If METHOD or an older unit dif
 - [ ] Are page numbers correct?
 - [ ] Has every page been visually inspected?
 - [ ] Are missing or ambiguous items disclosed?
+- [ ] Is the body text 12 pt in the finished PDF, and is every fraction stacked? (`audit.py`)
+- [ ] Does every answer claim only what the data support?
+- [ ] Is every value given, calculated, assumed or looked up, and is each table lookup taught?
+- [ ] Does the mixed set make the student choose, and do the hints keep the result hidden?
+- [ ] Was every close decision checked with unrounded values, and does every picture match its numbers?

@@ -33,8 +33,8 @@ def paired(first,second,tail,los):
 def ftest(a,b,na,nb):
     n1,m1,s1=ss(a); n2,m2,s2=ss(b); v1,v2=s1/(n1-1),s2/(n2-1)
     top,bot=((na,n1,v1),(nb,n2,v2)) if v1>v2 else ((nb,n2,v2),(na,n1,v1))
-    F=top[2]/bot[2]; c=round(float(FD.ppf(.95,top[1]-1,bot[1]-1)),2)
-    return dict(a=a,b=b,na=na,nb=nb,ss1=s1,ss2=s2,v1=v1,v2=v2,n1=n1,n2=n2,top=top,bot=bot,stat=F,crit=c,rej=F>c)
+    F=top[2]/bot[2]; c,c2=(round(float(FD.ppf(p,top[1]-1,bot[1]-1)),2) for p in (.95,.975))   # c: the sheet's 5% table. c2: the two-sided rule, 2.5% on each side
+    return dict(a=a,b=b,na=na,nb=nb,ss1=s1,ss2=s2,v1=v1,v2=v2,n1=n1,n2=n2,top=top,bot=bot,stat=F,crit=c,rej=F>c,crit2=c2,rej2=F>c2)
 def chi(labels,o,e,lost):
     c=[(a-b)**2/b for a,b in zip(o,e)]; df=len(o)-lost; cr=round(float(X2.ppf(.95,df)),3)
     return dict(labels=labels,o=o,e=e,c=c,stat=sum(c),df=df,crit=cr,rej=sum(c)>cr)
@@ -45,9 +45,7 @@ def poisson(o,lam=None):
     e=[N*exp(-lam)*lam**i/factorial(i) for i in range(len(o)-1)]; e.append(N-sum(e))   # last class = "or more"
     raw=e[:]; o=o[:]
     while e[-1]<5: e[-2:]=[e[-2]+e[-1]]; o[-2:]=[o[-2]+o[-1]]
-    er=[round(v,1) for v in e]                                    # students work with 1 decimal
-    r=chi([str(i) for i in range(len(o)-1)]+[f'{len(o)-1} or more'],o,er,1 if given else 2)
-    exact=chi(r['labels'],o,e,1 if given else 2); assert exact['rej']==r['rej']
+    r=chi([str(i) for i in range(len(o)-1)]+[f'{len(o)-1} or more'],o,e,1 if given else 2)   # e stays unrounded; only the printed values are rounded
     r.update(N=N,lam=lam,fx=fx,given=given,raw=raw); return r
 
 Q={}
@@ -83,8 +81,9 @@ if __name__=='__main__':
     from scipy import stats as S
     P=[S.poisson.pmf(i,1) for i in range(3)]; E=[200*p for p in P+[1-sum(P)]]
     for k,v,tol in [('X1',(192-200)*8/30,1e-9),('X2',S.ttest_rel(*XP).statistic,1e-9),('X3',S.chisquare([72,62,36,30],[60,60,40,40]).statistic,1e-9),
-        ('X4',S.ttest_ind(XA,XB).statistic,1e-9),('X4F',S.tvar(XB)/S.tvar(XA),1e-9),('X5',S.chisquare([70,82,30,18],E).statistic,.02)]:
+        ('X4',S.ttest_ind(XA,XB).statistic,1e-9),('X4F',S.tvar(XB)/S.tvar(XA),1e-9),('X5',S.chisquare([70,82,30,18],E).statistic,1e-9)]:
         assert abs(Q[k]['stat']-v)<tol,(k,Q[k]['stat'],v)
+    assert [k for k,q in Q.items() if 'crit2' in q and q['rej']!=q['rej2']]==['VI1']   # the only decision that depends on the F convention
     # independent check: statistics printed in the 23 Dec study guide (its question numbers differ where the banks differ)
     G=dict(I1=-1.643,I2=-2.76,I3=1.58,I4=-3.56,I5=2.23,I6=-2.5,I7=-2.52,II1=-2.42,II2G=2.64,II3=1.38,II4=-1.63,II5=3.37,III1=1.15,III2a=-1.06,III3=3.09,III4=-3.68,III5=3.0,
       IV1=1.03,IV2=.70,IV3=4.19,IV4=-.61,IV5=.87,IV6=1.70,V1=-2.21,V2=4.03,V3=8.66,V4=.64,V5=1.38,VI1=4.29,VI2=1.44,VI3=1.60,VI3t=-3.83,VII1=23.67,VII2=4.68,VII3=10.14,VII4=8.23,VII5=4.5,VII6=1.44,VII7=3.29,VII8=8.44,VII9=9.17)

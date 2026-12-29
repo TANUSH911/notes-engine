@@ -1,6 +1,6 @@
 # Learning methodology
 
-Version 0.4 · 29 Dec 2026 · Order, exam pattern, file reading, slide decks, writing rules, memory, subject rules, design, evidence.
+Version 0.5 · 29 Dec 2026 · Order, exam pattern, file reading, slide decks, writing rules, memory, subject rules, design, evidence.
 
 "Checked" = searched on 23 Dec 2026; I read abstracts and summaries, not full papers.
 "General knowledge" = not looked up yet, so treat as weaker.
@@ -76,6 +76,15 @@ Correct and complete is not enough. The reader has only what is written above th
 - Good questions deserve the most explanation. If a question has an unusual twist (missing data, a bound instead of a value, a formula used backwards), explain the twist first.
 - Where possible, end with a check the reader can do: a list, a picture, a smallest case, or a rough size.
 - Questions of the same type still get a think box, but only for what is new in them.
+- The think box stops before the result: "Is a gap of 3 minutes large when the times jump between 15 and 32?", not "3 minutes means nothing" (CONVENTIONS 25).
+- The first example of each method is written out in full: Given, Find, the clue, the table lookup, every step. Later examples of the same method keep the complete question and all steps, and drop explanations the reader already has. This keeps a unit printable.
+
+**Teaching a choice**
+
+- **Ask what would count as evidence.** A keyword is only a clue. "Improved" means lower for a response time and higher for marks. Define the quantity, or the order of subtraction, first; then the direction follows.
+- **Same data, different question.** Put two questions with the same numbers side by side and name the one difference that changes the method.
+- **Show one wrong solution per difficult method**: the tempting step, why it fails, the repair.
+- **Two short recall questions after each theory topic**, with the key at the end of the notes.
 
 **Short means no wasted words. It never means skipped steps.**
 
@@ -89,8 +98,9 @@ Asked for in the learner's words: "very structured and in a way that I can remem
 4. **A near miss beside each rule**: the case that looks right and is wrong.
 5. **Memory tricks with a reason.** Say why the trick works and where it stops. No reason, no trick.
 6. **Two tables after Points to remember**: "Redraw these from memory", and "Wrong result? Find the step".
-7. **About ten ★ questions**, each for a different skill.
-8. **A recall plan on the last page**: tomorrow, day 3, day 7, each naming what to redraw and which questions to solve with the notes closed.
+7. **A one-page revision sheet** as the last page, easy to find and to take along: what is compared, what counts as evidence, where the table value comes from, what may be concluded.
+8. **About ten ★ questions**, each for a different skill.
+9. **A recall plan just before the revision sheet**: tomorrow, day 3, day 7, each naming what to redraw and which questions to solve with the notes closed.
 
 ## Writing rules
 
@@ -106,7 +116,7 @@ Asked for in the learner's words: "very structured and in a way that I can remem
 
 | Type | Theory shows | Solved answers show | Exam practice asks | Check with |
 |---|---|---|---|---|
-| Maths | How to choose the method, formula list | Every step, then the answer in words | New numbers, same methods as the bank | Code recomputes everything |
+| Maths | How to choose the method, how to read the tables, formula list | Every step with stacked fractions, then the answer in words | New numbers, same methods as the bank | Code recomputes everything with unrounded values. If printed steps are rounded, say how far a check by hand may differ |
 | DBMS | Definitions, diagrams, comparison tables | Full query or full design; the table after every step, and why a row was kept or rejected | Given a table, schedule or requirement: analyze, trace, design | Run queries; code for keys, normal forms, schedules |
 | DLC | Circuit, truth table and working together | Step tables with every register or signal | Design a circuit, trace an algorithm, minimise | Code simulates the circuit or algorithm |
 | OOP and programming | Concept, smallest working program, its output | Complete program and output | Find the output, find the error, write a class for a situation | Compile and run it |

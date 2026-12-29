@@ -22,14 +22,14 @@
 | File | What it holds |
 |---|---|
 | `SKILL.md` | The engine's steps and checks (the master prompt) |
-| `CONVENTIONS.md` | The 20 rules every PDF must follow, and the final audit |
+| `CONVENTIONS.md` | The 27 rules every PDF must follow, and the final audit |
 | `PROFILE.md` | How you learn |
 | `METHOD.md` | How notes are written, and the rules for each subject |
 | `LOG.md` | Decisions, mistakes in sources, your test results |
 | `notes.py` | Page design, diagrams, automatic checks, PDF |
 | `dbms.py` | Extra helpers for DBMS units: tables, relational algebra, keys and normal forms |
 | `inventory.py` | Checks that no slide of a deck was skipped, and writes the unit's `slides.md` |
-| `audit.py` | Checks a finished PDF: index, links, page numbers, colour |
+| `audit.py` | Checks a finished PDF: index, links, page numbers, colour, text size, stacked fractions |
 | One folder per unit | The content and its PDF |
 
 **In ChatGPT or a Claude Project:** upload `SKILL.md`, `CONVENTIONS.md`, `PROFILE.md`, `METHOD.md` and `LOG.md`. The text rules carry over; the automatic checks and the PDF design do not.
