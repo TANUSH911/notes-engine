@@ -18,8 +18,17 @@ Read `CONVENTIONS.md`, `PROFILE.md`, `METHOD.md` and `LOG.md` in this folder fir
 7. **Run it.** `python3 build.py` stops if a question or a listed topic is missing, or if a line is wider than the page, and it lists fractions written with a slash. For a slide deck, `python3 inventory.py <unit> <deck.pptx>` then stops if a slide is neither used nor explained in the unit's `slide_notes.py`. Then turn the PDF into images and look at every page: labels touching lines, broken symbols, half-empty pages, answers split badly.
 8. **Fact pass.** Reread the finished text against the source, one claim at a time. Mark anything not in the source as "added". Put source mistakes in a box and in LOG.
 9. **First-time reader pass.** On the finished PDF, not on the code. Read from page 1 as someone who missed every class. At each number, symbol, term and step ask: "where did this come from, and why this step?" If the answer is not above that line, fix it. `build.py` also lists solutions that have no think box; for a new unit that list must be empty.
-10. **Final audit.** Run `python3 audit.py <unit>`: it checks the index, its links, page numbers, practice questions above their solutions, A4, colour, the printed text size and slash fractions. Then go through the checklist in CONVENTIONS 20, line by line, on the finished PDF. Fix every "no", rebuild, and look again at every page that changed.
+10. **Final audit.** Run `python3 audit.py <unit>`: it checks the index, its links, page numbers, practice questions above their solutions, A4, colour, the printed text size, slash fractions and the printed arithmetic. Then go through the checklist in CONVENTIONS 20, line by line, on the finished PDF. Fix every "no", rebuild, and look again at every page that changed.
 11. **Hand over** the PDF with: what was covered, what could not be solved or read, what to ask the teacher, and any audit line that could not be met. Update LOG.
+
+## When the engine changes
+
+Any change to a shared file (`notes.py`, `dbms.py`, `equations.py`, `audit.py`) or to a rule can break an older unit.
+
+1. Run `python3 check.py` before every commit. It rebuilds every unit in a temporary copy, recomputes the answers and audits the new PDFs. It never touches the finished PDFs. Commit only when it says "Nothing new is broken".
+2. A mistake that got past the checks gets a new check, where a machine can see it. Plant the mistake in a copy and see the check fail, then fix it.
+3. `KNOWN` in `check.py` lists problems accepted in units that are older than a rule. Delete a line when it is fixed. Never add one to hide a new problem.
+4. A pass does not mean that the notes are clear. Steps 7 to 10 still need eyes.
 
 ## When the learner gives feedback
 

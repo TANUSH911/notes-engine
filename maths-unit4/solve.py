@@ -93,3 +93,4 @@ if __name__=='__main__':
         g=G.get(k); d='' if g is None else round(q['stat']-g,3); ok= g is None or abs(q['stat']-g)<=.006; bad+=not ok
         print(f"{k:6}{q['stat']:9.3f} guide={g} {'' if ok else '<<< DIFF '+str(d)} df={q.get('df','')} {r}")
     print('questions:',len(Q),'mismatches:',bad,'| no guide value:',[k for k in Q if k not in G])
+    assert not bad,'an answer differs from the study guide'

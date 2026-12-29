@@ -130,7 +130,7 @@ def slashes(page):
     return [t[max(0,x.start()-15):x.end()+12] for x in re.finditer(r'(?:[\d)²³%₀-₉]|(?<![A-Za-z])[A-Za-zα-ωΑ-Ω])\s*/\s*(?:[-\d(√]|[A-Za-zα-ωΑ-Ω](?![A-Za-z]))',t) if x[0] not in('m/s','N/A')]
 def too_wide(page):
     """Texts that reach past the right margin. Chrome then shrinks the WHOLE document to make them fit, so 12 pt text is no longer 12 pt."""
-    js="""<style>body{width:178mm!important}</style><script>addEventListener('load',()=>{const W=document.body.getBoundingClientRect().right+2,o=[],out=e=>e.getBoundingClientRect().right>W;document.querySelectorAll('body *').forEach(e=>{if(out(e)&&![...e.children].some(out)){const b=e.closest('p,.eq,table,figure')||e;o.push(b.textContent.trim().slice(0,90))}});document.body.innerHTML='<pre></pre>';document.querySelector('pre').textContent=[...new Set(o)].join('\\n')})</script>"""
+    js="""<style>body{width:178mm!important}</style><script>addEventListener('load',()=>{const W=document.body.getBoundingClientRect().right+2,o=[],out=e=>{const r=e.getBoundingClientRect();return Math.max(r.right,e instanceof HTMLElement?r.left+e.scrollWidth:0)>W};document.querySelectorAll('body *').forEach(e=>{if(out(e)&&![...e.children].some(out)){const b=e.closest('p,.eq,table,figure')||e;o.push(b.textContent.trim().slice(0,90))}});document.body.innerHTML='<pre></pre>';document.querySelector('pre').textContent=[...new Set(o)].join('\\n')})</script>"""
     with tempfile.TemporaryDirectory() as d:
         f=Path(d)/'w.html'; f.write_text(Path(page).read_text()+js)
         dom=subprocess.run([CHROME,'--headless=new','--disable-gpu','--virtual-time-budget=4000','--dump-dom',f.as_uri()],check=True,capture_output=True,text=True,timeout=90).stdout

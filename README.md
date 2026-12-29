@@ -17,6 +17,8 @@
 
 **To rebuild a PDF on another Mac:** install Python 3, `pip3 install scipy python-pptx pillow`, Google Chrome and Poppler (`brew install poppler`). Then run `python3 maths-unit5/build.py`, or the `build.py` of any other unit.
 
+**To check that the engine still works:** run `python3 check.py`. It takes about a minute, tests every unit and does not change your PDFs. The last line says if something new is broken.
+
 **What is what**
 
 | File | What it holds |
@@ -29,7 +31,9 @@
 | `notes.py` | Page design, diagrams, automatic checks, PDF |
 | `dbms.py` | Extra helpers for DBMS units: tables, relational algebra, keys and normal forms |
 | `inventory.py` | Checks that no slide of a deck was skipped, and writes the unit's `slides.md` |
-| `audit.py` | Checks a finished PDF: index, links, page numbers, colour, text size, stacked fractions |
+| `check.py` | One command that rebuilds and checks every unit |
+| `audit.py` | Checks a finished PDF: index, links, page numbers, colour, text size, stacked fractions, arithmetic |
+| `equations.py` | Recalculates the sums and comparisons printed in a unit |
 | One folder per unit | The content and its PDF |
 
 **In ChatGPT or a Claude Project:** upload `SKILL.md`, `CONVENTIONS.md`, `PROFILE.md`, `METHOD.md` and `LOG.md`. The text rules carry over; the automatic checks and the PDF design do not.
